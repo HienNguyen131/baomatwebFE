@@ -22,12 +22,13 @@ export async function verifyOtp({ email, otp }) {
     return data;
 }
 
-// Kích hoạt tài khoản
-export async function activeAccount(username) {
-    const { data } = await axios.post(
-        `${API_ROOT}/auth/active-account`,
-        { username },                     // ← gửi object, KHÔNG stringify
-        { headers: { "Content-Type": "application/json" } }
-    );
-    return data;                        // { status, message }
-}
+export const activeAccount = async (username) => {
+    const res = await fetch(`${API_ROOT}/auth/active-account`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username }), // gửi dạng JSON object
+    });
+    return res.json();
+};
+
+

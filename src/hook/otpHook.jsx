@@ -70,14 +70,20 @@ export default function useOtp(onSuccessPath) {
 
         if (username && accstatus === 'INACTIVE') {
           try {
-            const response = await activeAccount(username);
-            if (response?.status === true) {
-              toast.success(response.message || 'Kích hoạt tài khoản thành công.');
+            if (!username) {
+              toast.error('Thiếu username để kích hoạt.');
+              return;
+            }
+            console.log('[ACTIVE] username FE =', username);
+            const res = await activeAccount(username);
+            if (res?.status === true) {
+              toast.success(res.message || 'Kích hoạt tài khoản thành công.');
               localStorage.removeItem('username');
               localStorage.removeItem('accStatus');
             } else {
-              toast.error(response?.message || 'Kích hoạt tài khoản thất bại.');
+              toast.error(res?.message || 'Kích hoạt tài khoản thất bại.');
             }
+
           } catch (err) {
             console.error('activeAccount error', err);
             toast.error('Kích hoạt tài khoản thất bại.');
